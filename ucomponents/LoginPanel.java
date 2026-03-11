@@ -7,18 +7,36 @@ import javax.swing.table.*;
 import java.awt.event.*;
 import java.time.*;
 import java.time.format.*;
+import javax.swing.border.*;
 
 import model.*;
 import utils.*;
 import data.*;
+import app.*;
 
 public class LoginPanel extends JPanel {
+        private List<User> users;
+        private List<Resident> residents;     
+        private User currentUser;
+        private JFrame frame;
+        private OTPScreen otpScreen;
+        private CardLayout cardLayout;   
+        private JPanel mainPanel;
         private StyledTextField usernameField;      // Username input field
         private StyledPasswordField passwordField;  // Password input field
         private StyledComboBox<String> roleComboBox; // Role selection combobox
         
         // Constructor
-        public LoginPanel() {
+        public LoginPanel(JFrame frame, List<User> users, List<Resident> residents,
+                  CardLayout cardLayout, JPanel mainPanel, OTPScreen otpScreen) {
+                    
+            this.frame = frame;
+            this.users = users;
+            this.residents = residents;
+            this.cardLayout = cardLayout;
+            this.mainPanel = mainPanel;
+            this.otpScreen = otpScreen; 
+
             setLayout(new GridBagLayout());
             setBackground(BarangayColors.LIGHT_BACKGROUND);
             

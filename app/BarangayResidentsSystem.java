@@ -1,10 +1,13 @@
 package app;
 import java.awt.*;
-import java.util.List.*;
+import java.awt.event.*;
+import java.util.List;
 import javax.swing.*;
-import java.security.*;
+
+import ucomponents.*;
 import model.*;
 import data.*;
+import utils.*;
 
 
 public class BarangayResidentsSystem {
@@ -200,4 +203,7 @@ public class BarangayResidentsSystem {
                 e.printStackTrace();
             }
             new BarangayResidentsSystem();
-        });
+        }
+    );
+}
+}

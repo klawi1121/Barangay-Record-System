@@ -4,7 +4,10 @@ import java.awt.*;
 import java.util.List;
 import java.util.ArrayList;
 import javax.swing.table.*;
+import java.util.Map;
+import java.util.HashMap;
 import java.awt.event.*;
+import javax.swing.border.*;
 import java.time.*;
 import java.time.format.*;
 
@@ -12,8 +15,8 @@ import model.*;
 import utils.*;
 import data.*;
 
-class MainDashboard extends JPanel {
-        private User dashboardUser;                         // Current user
+public class MainDashboard extends JPanel {
+        private User dashboardUser;               
         private List<Resident> dashboardResidents;          // Residents list (from master file)
         private List<User> dashboardUsers;                  // Users list (from master file)
         private List<ArchiveRecord> dashboardArchive;       // Archive list (from master file)

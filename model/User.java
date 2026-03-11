@@ -55,4 +55,8 @@ public abstract class User implements Serializable {
     public String getPhone() { return phone; }
     public boolean isActive() { return isActive; }
     public void setActive(boolean active) { isActive = active; }
+
+    public void setEncryptedPassword(String newPassword) {
+    this.encryptedPassword = encryptPassword(newPassword);
+    }
 }
