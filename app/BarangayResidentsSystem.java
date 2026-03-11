@@ -1,8 +1,9 @@
 package app;
+
 import java.awt.*;
-import java.awt.event.*;
 import java.util.List;
 import javax.swing.*;
+import java.awt.event.*;
 
 import ucomponents.*;
 import model.*;
@@ -14,15 +15,14 @@ public class BarangayResidentsSystem {
     // Encapsulation: private fields
     private JFrame frame;                           // Main application window
     private JPanel mainPanel;                        // Main container panel
-    private CardLayout cardLayout;                   // Layout manager for switching panels
-    private User currentUser;                         // Currently logged in user
-    private List<Resident> residents;                 // List of active residents (from master file)
-    private List<User> users;                          // List of system users (from master file)
-    private List<ArchiveRecord> archive;               // List of archived records (from master file)
-    
+    private CardLayout cardLayout;    
+    private List<Resident> residents;
+    private List<User> users;
+    private List<ArchiveRecord> archive; 
+    private MainDashboard dashboard;   
+    private User currentUser;
     private LoginPanel loginPanel;                     // Login screen panel
     private OTPScreen otpScreen;                       // OTP verification screen
-    private MainDashboard dashboard;                   // Main dashboard after login
     
     // Constructor
     public BarangayResidentsSystem() {
@@ -54,8 +54,8 @@ public class BarangayResidentsSystem {
         mainPanel = new JPanel(cardLayout);
         mainPanel.setBackground(BarangayColors.LIGHT_BACKGROUND);
         
-        loginPanel = new LoginPanel();
-        otpScreen = new OTPScreen();
+        loginPanel = new LoginPanel(this);
+        otpScreen = new OTPScreen(this);
         
         mainPanel.add(loginPanel, "LOGIN");
         mainPanel.add(otpScreen, "OTP");
@@ -63,9 +63,16 @@ public class BarangayResidentsSystem {
         frame.add(mainPanel);
         frame.setVisible(true);
     }
-    
-    // Method to show OTP popup dialog
-    private void showOTPPopup(String otp, Admin admin) {
+
+    public List<User> getUsers() { return users; }
+    public List<Resident> getResidents() { return residents; }
+    public List<ArchiveRecord> getArchive() { return archive; }
+    public OTPScreen getOtpScreen() { return otpScreen; }
+    public void setCurrentUser(User user) { this.currentUser = user; }
+    public User getCurrentUser() { return currentUser; }
+    public void showScreen(String screenName) { cardLayout.show(mainPanel, screenName); }
+
+    public void showOTPPopup(String otp, Admin admin) {
         JDialog otpPopup = new JDialog(frame, "OTP Verification", true);
         otpPopup.setSize(450, 400);
         otpPopup.setLocationRelativeTo(frame);
@@ -180,14 +187,14 @@ public class BarangayResidentsSystem {
                 }
             }
         });
-        timer.start();
+            timer.start();
         
-        otpPopup.add(mainPanel);
-        otpPopup.setVisible(true);
-    }
+            otpPopup.add(mainPanel);
+            otpPopup.setVisible(true);
+        }
     
     // Method to show main dashboard
-    private void showDashboard() {
+    public void showDashboard() {
         dashboard = new MainDashboard(currentUser, residents, users, archive);
         mainPanel.add(dashboard, "DASHBOARD");
         cardLayout.show(mainPanel, "DASHBOARD");

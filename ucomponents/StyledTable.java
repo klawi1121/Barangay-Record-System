@@ -1,8 +1,10 @@
 package ucomponents;
+
 import java.awt.*;
 import javax.swing.*;
 import javax.swing.border.*;
 import javax.swing.table.*;
+
 import utils.*;
 
 class StyledTable extends JTable {

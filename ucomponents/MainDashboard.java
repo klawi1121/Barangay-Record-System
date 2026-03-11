@@ -1,15 +1,11 @@
 package ucomponents;
+
 import javax.swing.*;
 import java.awt.*;
 import java.util.List;
-import java.util.ArrayList;
-import javax.swing.table.*;
 import java.util.Map;
 import java.util.HashMap;
-import java.awt.event.*;
 import javax.swing.border.*;
-import java.time.*;
-import java.time.format.*;
 
 import model.*;
 import utils.*;
@@ -18,7 +14,10 @@ import data.*;
 public class MainDashboard extends JPanel {
         private User dashboardUser;               
         private List<Resident> dashboardResidents;          // Residents list (from master file)
-        private List<User> dashboardUsers;                  // Users list (from master file)
+        private List<User> dashboardUsers;  
+        private CardLayout cardLayout;   
+        private JPanel mainPanel;
+        private MainDashboard dashboard;
         private List<ArchiveRecord> dashboardArchive;       // Archive list (from master file)
         private CardLayout contentLayout;                   // Layout for content panels
         private JPanel contentPanel;                         // Container for content panels

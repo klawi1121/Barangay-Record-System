@@ -1,18 +1,19 @@
 package ucomponents;
+
 import javax.swing.*;
 import java.awt.*;
-import java.util.List;
-import java.util.ArrayList;
-import javax.swing.table.*;
 import java.awt.event.*;
-import java.time.*;
-import java.time.format.*;
+import javax.swing.border.*;
 
 import model.*;
 import utils.*;
 import data.*;
+import app.*;
 
 public class OTPScreen extends JPanel {
+        private BarangayResidentsSystem controller;
+        private CardLayout cardLayout;   
+        private JPanel mainPanel;
         private StyledTextField otpField;          // OTP input field
         private JLabel instructionLabel;            // Instruction label
         private Admin currentAdmin;                  // Current admin for OTP verification
@@ -124,6 +125,10 @@ public class OTPScreen extends JPanel {
             
             add(otpPanel);
         }
+
+        public OTPScreen(BarangayResidentsSystem controller) {
+            this.controller = controller;
+        }
         
         // Setter for admin
         public void setAdmin(Admin admin) {
@@ -157,7 +162,7 @@ public class OTPScreen extends JPanel {
         private void resendOTP() {
             if (currentAdmin != null) {
                 String newOTP = currentAdmin.generateOTP();
-                showOTPPopup(newOTP, currentAdmin);
+                controller.showOTPPopup(newOTP, currentAdmin);
                 timeLeft = 300;
                 timerDisplayLabel.setText("Time remaining: 5:00");
                 otpField.setText("");
@@ -180,7 +185,7 @@ public class OTPScreen extends JPanel {
                 if (otpTimer != null) otpTimer.stop();
                 SecureFileHandler.logActivity(currentAdmin.getUsername(), "OTP_VERIFIED"); // Log to system_logs.dat
                 currentAdmin.incrementLoginCount();
-                showDashboard();
+                controller.showDashboard();
             } else {
                 JOptionPane.showMessageDialog(this, "Invalid or expired OTP!", 
                     "Verification Failed", JOptionPane.ERROR_MESSAGE);

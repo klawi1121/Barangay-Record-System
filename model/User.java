@@ -1,4 +1,5 @@
 package model;
+
 import java.io.*;
 import java.security.*;
 
@@ -57,6 +58,10 @@ public abstract class User implements Serializable {
     public void setActive(boolean active) { isActive = active; }
 
     public void setEncryptedPassword(String newPassword) {
-    this.encryptedPassword = encryptPassword(newPassword);
+        this.encryptedPassword = encryptPassword(newPassword);
+    }
+
+    public String getEncryptedPassword() {
+        return encryptedPassword;
     }
 }

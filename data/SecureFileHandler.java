@@ -1,10 +1,11 @@
 package data;
+
 import java.io.*;
 import java.util.*;
 import javax.swing.*;
 import java.time.*;
 import java.time.format.*;
-import java.security.*;
+
 import model.*;
 import utils.*;
 
@@ -415,7 +416,7 @@ public class SecureFileHandler {
     private static String serializeUser(User user) {
         StringBuilder sb = new StringBuilder();
         sb.append(user.getUsername()).append("|");
-        sb.append(user.encryptedPassword).append("|");
+        sb.append(user.getEncryptedPassword()).append("|");
         sb.append(user.getRole()).append("|");
         sb.append(user.getEmail()).append("|");
         sb.append(user.getPhone()).append("|");
@@ -450,15 +451,15 @@ public class SecureFileHandler {
             // Create appropriate user object based on role
             if ("ADMIN".equals(role)) {
                 user = new Admin(username, "temp", email, phone);
-                user.encryptedPassword = encryptedPassword;
+                user.setEncryptedPassword(encryptedPassword);
             } else if ("STAFF".equals(role)) {
                 int residentID = parts.length > 7 ? Integer.parseInt(parts[7]) : 0;
                 user = new Staff(username, "temp", email, phone, residentID);
-                user.encryptedPassword = encryptedPassword;
+                user.setEncryptedPassword(encryptedPassword);
             } else if ("RESIDENT".equals(role)) {
                 int residentID = parts.length > 7 ? Integer.parseInt(parts[7]) : 0;
                 user = new ResidentUser(username, "temp", email, phone, residentID);
-                user.encryptedPassword = encryptedPassword;
+                user.setEncryptedPassword(encryptedPassword);
             } else {
                 return null;
             }

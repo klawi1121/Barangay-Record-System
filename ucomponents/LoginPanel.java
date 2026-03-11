@@ -1,18 +1,14 @@
 package ucomponents;
+
 import javax.swing.*;
 import java.awt.*;
 import java.util.List;
-import java.util.ArrayList;
-import javax.swing.table.*;
-import java.awt.event.*;
-import java.time.*;
-import java.time.format.*;
 import javax.swing.border.*;
 
+import app.BarangayResidentsSystem;
 import model.*;
 import utils.*;
 import data.*;
-import app.*;
 
 public class LoginPanel extends JPanel {
         private List<User> users;
@@ -22,6 +18,7 @@ public class LoginPanel extends JPanel {
         private OTPScreen otpScreen;
         private CardLayout cardLayout;   
         private JPanel mainPanel;
+        private BarangayResidentsSystem controller;
         private StyledTextField usernameField;      // Username input field
         private StyledPasswordField passwordField;  // Password input field
         private StyledComboBox<String> roleComboBox; // Role selection combobox
@@ -128,6 +125,15 @@ public class LoginPanel extends JPanel {
             
             add(cardPanel);
         }
+
+        public LoginPanel(BarangayResidentsSystem controller){
+            this.controller = controller;
+
+            setLayout(new GridBagLayout());
+            setBackground(BarangayColors.LIGHT_BACKGROUND);
+        }
+
+        public LoginPanel(){}
         
         // Method to attempt login
         private void attemptLogin() {
@@ -155,14 +161,15 @@ public class LoginPanel extends JPanel {
                     // Check if OTP required for admin
                     if (user instanceof Admin && ((Admin) user).requiresOTP()) {
                         String otp = ((Admin) user).generateOTP();
-                        showOTPPopup(otp, (Admin) user);
-                        otpScreen.setAdmin((Admin) user);
-                        cardLayout.show(mainPanel, "OTP");
+                        controller.showOTPPopup(otp, (Admin) user);
+                        controller.getOtpScreen().setAdmin((Admin) user);
+                        controller.showScreen( "OTP");
                     } else {
                         if (user instanceof Admin) {
                             ((Admin) user).incrementLoginCount();
                         }
-                        showDashboard();
+                        controller.setCurrentUser(user);
+                        controller.showDashboard();
                     }
                     return;
                 }
@@ -311,7 +318,7 @@ public class LoginPanel extends JPanel {
                 }
                 
                 // Check if username already exists
-                for (User user : users) {
+                for (User user : controller.getUsers()) {
                     if (user.getUsername().equals(username)) {
                         JOptionPane.showMessageDialog(dialog, "Username already exists!", 
                             "Error", JOptionPane.ERROR_MESSAGE);
@@ -324,7 +331,7 @@ public class LoginPanel extends JPanel {
                     Resident matchingResident = null;
                     
                     // Check if resident ID exists in residents list (from residents_secure.dat)
-                    for (Resident r : residents) {
+                    for (Resident r : controller.getResidents()) {
                         if (r.getResidentID() == residentID) {
                             matchingResident = r;
                             break;

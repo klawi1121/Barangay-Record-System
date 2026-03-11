@@ -2,17 +2,9 @@ package ucomponents;
 
 import javax.swing.*;
 import java.awt.*;
-import java.util.List;
-import java.util.ArrayList;
-import javax.swing.table.*;
-import java.util.Map;
-import java.util.HashMap;
-import java.awt.event.*;
-import javax.swing.border.*;
-import java.time.*;
-import java.time.format.*;
 
 import model.*;
+import utils.*;
 
 public class ResidentDetailsDialog extends JDialog {
         private Resident resident;

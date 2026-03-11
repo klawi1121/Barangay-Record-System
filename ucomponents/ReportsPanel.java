@@ -3,14 +3,14 @@ package ucomponents;
 import javax.swing.*;
 import java.awt.*;
 import java.util.List;
-import java.util.ArrayList;
-import javax.swing.table.*;
-import java.util.Map;
-import java.util.HashMap;
 import java.awt.event.*;
 import javax.swing.border.*;
 import java.time.*;
 import java.time.format.*;
+import java.util.*;
+
+import model.*;
+import utils.*;
 
 class ReportsPanel extends JPanel {
         private User reportUser;                     // Current user

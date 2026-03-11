@@ -1,7 +1,9 @@
 package ucomponents;
+
 import java.awt.*;
 import javax.swing.*;
 import javax.swing.border.*;
+
 import utils.*;
 
 class StyledComboBox<T> extends JComboBox<T> {
