@@ -14,25 +14,17 @@ public class LoginPanel extends JPanel {
         private List<User> users;
         private List<Resident> residents;     
         private User currentUser;
-        private JFrame frame;
-        private OTPScreen otpScreen;
-        private CardLayout cardLayout;   
-        private JPanel mainPanel;
         private BarangayResidentsSystem controller;
         private StyledTextField usernameField;      // Username input field
         private StyledPasswordField passwordField;  // Password input field
         private StyledComboBox<String> roleComboBox; // Role selection combobox
         
         // Constructor
-        public LoginPanel(JFrame frame, List<User> users, List<Resident> residents,
-                  CardLayout cardLayout, JPanel mainPanel, OTPScreen otpScreen) {
-                    
-            this.frame = frame;
-            this.users = users;
-            this.residents = residents;
-            this.cardLayout = cardLayout;
-            this.mainPanel = mainPanel;
-            this.otpScreen = otpScreen; 
+        public LoginPanel(BarangayResidentsSystem controller) {
+            this.controller = controller;
+
+            setLayout(new GridBagLayout());
+            setBackground(BarangayColors.LIGHT_BACKGROUND);
 
             setLayout(new GridBagLayout());
             setBackground(BarangayColors.LIGHT_BACKGROUND);
@@ -125,15 +117,6 @@ public class LoginPanel extends JPanel {
             
             add(cardPanel);
         }
-
-        public LoginPanel(BarangayResidentsSystem controller){
-            this.controller = controller;
-
-            setLayout(new GridBagLayout());
-            setBackground(BarangayColors.LIGHT_BACKGROUND);
-        }
-
-        public LoginPanel(){}
         
         // Method to attempt login
         private void attemptLogin() {
@@ -149,7 +132,7 @@ public class LoginPanel extends JPanel {
             }
             
             // Check credentials against users list (from users_secure.dat)
-            for (User user : users) {
+            for (User user : controller.getUsers()) {
                 if (user.getUsername().equals(username) && 
                     user.getRole().equals(role) && 
                     user.isActive() &&
@@ -184,9 +167,9 @@ public class LoginPanel extends JPanel {
         
         // Method to show create account dialog
         private void showCreateAccountDialog() {
-            JDialog dialog = new JDialog(frame, "Create New Account", true);
+            JDialog dialog = new JDialog(controller.getFrame(), "Create New Account", true);
             dialog.setSize(500, 600);
-            dialog.setLocationRelativeTo(frame);
+            dialog.setLocationRelativeTo(controller.getFrame());
             dialog.getContentPane().setBackground(BarangayColors.LIGHT_BACKGROUND);
             
             JPanel mainPanel = new JPanel(new BorderLayout());
@@ -354,8 +337,8 @@ public class LoginPanel extends JPanel {
                     }
                     
                     // Add user and save to users_secure.dat
-                    users.add(newUser);
-                    SecureFileHandler.saveUsers(users); // Save to master file
+                    controller.getUsers().add(newUser);
+                    SecureFileHandler.saveUsers(controller.getUsers()); // Save to master file
                     SecureFileHandler.logActivity(username, "ACCOUNT_CREATED"); // Log to transaction file
                     JOptionPane.showMessageDialog(dialog, "Account created successfully!\nYou can now login.", 
                         "Success", JOptionPane.INFORMATION_MESSAGE);

@@ -63,6 +63,17 @@ public class BarangayResidentsSystem {
         frame.add(mainPanel);
         frame.setVisible(true);
     }
+    public static void main(String[] args) {
+        // Run on Event Dispatch Thread for thread safety
+        SwingUtilities.invokeLater(() -> {
+            try {
+                UIManager.setLookAndFeel(UIManager.getSystemLookAndFeelClassName());
+            } catch (Exception e) {
+                e.printStackTrace();
+            }
+            new BarangayResidentsSystem();
+        });
+}
 
     public List<User> getUsers() { return users; }
     public List<Resident> getResidents() { return residents; }
@@ -201,16 +212,8 @@ public class BarangayResidentsSystem {
         frame.revalidate();
     }
 
-    public static void main(String[] args) {
-        // Run on Event Dispatch Thread for thread safety
-        SwingUtilities.invokeLater(() -> {
-            try {
-                UIManager.setLookAndFeel(UIManager.getSystemLookAndFeelClassName());
-            } catch (Exception e) {
-                e.printStackTrace();
-            }
-            new BarangayResidentsSystem();
-        }
-    );
-}
+    public JFrame getFrame() {
+        return frame;
+    }
+
 }
